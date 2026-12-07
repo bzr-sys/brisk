@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/* Plain text: one mono face, paper and ink, one blue for what you can act on */
+:root {
+  color-scheme: light dark;
+  --paper: #f6f7f6;
+  --ink: #1e2023;
+  --soft: #686d75;
+  --rule: #e1e3e6;
+  --blue: #2350de;
+  --cur: #e4eafb;
+  --dim: #9a9ea6;
+  --warn: #b93d0b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141619;
+    --ink: #d8dce2;
+    --soft: #858c97;
+    --rule: #262a31;
+    --blue: #82a0ff;
+    --cur: #1e2537;
+    --dim: #5f6570;
+    --warn: #f0895a;
+  }
+}
+
+@theme inline {
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-blue: var(--blue);
+  --color-cur: var(--cur);
+  --color-dim: var(--dim);
+  --color-warn: var(--warn);
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper font-mono text-base text-ink md:text-sm;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input::placeholder {
+    color: var(--soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
+
+  select {
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+}

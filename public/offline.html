@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)" />
+    <title>Brisk: offline</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f6f7f6;
+        --ink: #1e2023;
+        --soft: #686d75;
+        --blue: #2350de;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #141619;
+          --ink: #d8dce2;
+          --soft: #858c97;
+          --blue: #82a0ff;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        color: var(--ink);
+        background: var(--paper);
+        text-align: center;
+      }
+      main {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0 0 0.5rem;
+      }
+      h1 span {
+        color: var(--blue);
+      }
+      p {
+        margin: 0 0 1.5rem;
+        color: var(--soft);
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        color: var(--blue);
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1><span>[ ]</span> you're offline</h1>
+      <p>Brisk needs a connection. It opens again once you're back online.</p>
+      <button type="button" onclick="location.reload()">[try again]</button>
+    </main>
+    <script>
+      // "online" can fire before requests get through: reload once one does
+      window.addEventListener('online', async () => {
+        for (let i = 0; i < 10; i++) {
+          try {
+            await fetch('/manifest.webmanifest', { cache: 'no-store' })
+            return location.reload()
+          } catch {
+            await new Promise((resolve) => setTimeout(resolve, 1000))
+          }
+        }
+      })
+    </script>
+  </body>
+</html>

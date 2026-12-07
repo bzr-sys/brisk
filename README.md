@@ -1,0 +1,41 @@
+# Brisk
+
+Shared todo lists in plain text, built as a [Bazaar](https://bzr.dev) example app. There is no app backend: each list lives in its owner's Bazaar database, and sharing a list is a Bazaar permission on it.
+
+## Data
+
+One collection, `todos`, in each user's own DB:
+
+- list: `{ id, listId: id, type: 'list', name, createdAt }`
+- item: `{ id, listId, type: 'item', text, done, due, doneBy, createdAt }`, `due` a local day (`YYYY-MM-DD`) or null
+
+A list doc's `listId` is its own ID, so one filter, `{ listId }`, covers a list and everything in it. Sharing creates one permission with that filter:
+
+- view: `read`
+- edit: `read`, `insert`, `update`, `delete`. The filter also holds for writes, so an editor can't add items to other lists.
+
+People come from the owner's Bazaar contacts (`permissions.create`, with a sharing notification) or an invite link (`permissions.links.create`, up to 10 people). Lists shared with you come from `permissions.granted`; each is read through a context on the owner's DB. Every list is a live subscription, so ticks and edits show up on every device at once.
+
+## Keys
+
+`j`/`k` move, `x` done, `e` edit, `d` delete, `n` new, `@` due date, `s` share, `esc` back. Due dates go in the text: `@sat`, `@today`, `@tomorrow`, `@12-24`, `@2026-12-24`.
+
+## Run locally
+
+Needs the mock from the sibling `bazaar/` monorepo:
+
+```sh
+cd ../bazaar && pnpm --filter @bzr/bazaar-frontend run build   # popups served by the mock
+node mock/src/mock.ts -i brisk -n Brisk -u http://localhost:5173
+```
+
+```sh
+pnpm install
+VITE_APP_ID=brisk pnpm dev
+```
+
+`pnpm format`, `pnpm lint` and `pnpm build` (type check + build) before a PR; CI runs the same, plus the release-age check.
+
+## Installable
+
+`public/manifest.webmanifest` and `public/sw.js` make Brisk installable. Nothing is cached for offline use, since Brisk needs Bazaar to show anything; offline, it shows `public/offline.html`. Installed, login uses a redirect, because a popup opens outside the app's window.

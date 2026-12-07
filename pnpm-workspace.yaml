@@ -1,0 +1,24 @@
+# Supply chain hardening, as in the bazaar repo. pnpm 11 reads these only
+# here, not from .npmrc. Checked in CI by scripts/check-release-age.mjs
+# (pnpm only gates new resolutions). Dependency install scripts are off by
+# default in pnpm 11.
+
+# Reject versions published less than 7 days ago (minutes)
+minimumReleaseAge: 10080
+# Our own packages install the day they're published
+minimumReleaseAgeExclude:
+  - '@bzr/*'
+
+# Fail if a package's trust level decreased vs its previous release
+trustPolicy: no-downgrade
+# Ours: published from a private repo, so without provenance for now
+trustPolicyExclude:
+  - '@bzr/bazaar'
+  - '@bzr/bazaar-types'
+
+# Block git-based / tarball dependencies from transitive deps
+blockExoticSubdeps: true
+
+overrides:
+  # engine.io-client pins ws ~8.21.0 (GHSA-37g9-w4hg-h9qr)
+  ws: ^8.23.0
