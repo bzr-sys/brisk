@@ -39,3 +39,7 @@ VITE_APP_ID=brisk pnpm dev
 ## Installable
 
 `public/manifest.webmanifest` and `public/sw.js` make Brisk installable. Nothing is cached for offline use, since Brisk needs Bazaar to show anything; offline, it shows `public/offline.html`. Installed, login uses a redirect, because a popup opens outside the app's window.
+
+## Deploy
+
+Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`) at https://brisk.bzr-apps.dev. The app ID comes from the repository variable `BRISK_APP_ID`.
