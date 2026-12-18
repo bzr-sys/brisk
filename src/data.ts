@@ -2,7 +2,6 @@ import { computed, reactive } from 'vue'
 import {
   GranteeType,
   PermissionType,
-  SendNotification,
   arrayMirrorSubscribeListener,
   type CollectionAPI,
   type Contact,
@@ -263,9 +262,8 @@ export async function share(list: ListView, userId: string, role: 'edit' | 'view
       filter: { listId: list.id }
     },
     {
-      createNotification: true,
-      sendMessage: SendNotification.INVITE_ONLY,
-      message: `${state.me?.name} shared the list "${list.name.slice(0, 100)}" with you on Brisk`
+      message: `${state.me?.name} shared the list "${list.name.slice(0, 100)}" with you on Brisk`,
+      path: `/l/${list.ownerId}/${list.id}`
     }
   )
   await loadGrants()
