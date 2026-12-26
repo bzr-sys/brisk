@@ -22,15 +22,14 @@ People come from the owner's Bazaar contacts (`permissions.create`, with a shari
 
 ## Run locally
 
-Needs the mock from the sibling `bazaar/` monorepo:
-
-```sh
-cd ../bazaar && pnpm --filter @bzr/bazaar-frontend run build   # popups served by the mock
-node mock/src/mock.ts -i brisk -n Brisk -u http://localhost:5173
-```
+Needs Node.js 24 or newer. The mock Bazaar comes with the Bazaar CLI, a dev dependency ([`@bzr/bazaar-cli`](https://www.npmjs.com/package/@bzr/bazaar-cli)):
 
 ```sh
 pnpm install
+pnpm exec bzr mock -i brisk -n Brisk -u http://localhost:5173   # mock Bazaar on localhost:3377
+```
+
+```sh
 VITE_APP_ID=brisk pnpm dev
 ```
 
