@@ -14,11 +14,12 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
-    "@bzr/bazaar": "1.12.0",
+    "@bzr/bazaar": "1.13.0",
     "vue": "3.5.45",
     "vue-router": "5.5.1"
   },
   "devDependencies": {
+    "@bzr/bazaar-cli": "0.1.0",
     "@tailwindcss/vite": "4.3.5",
     "@tsconfig/node20": "20.1.11",
     "@types/node": "26.6.6",
